@@ -1,5 +1,4 @@
----
-name: Linux User Management Ansible CI-CD
+name: Ansible CI/CD Pipeline
 
 on:
   push:
@@ -9,14 +8,9 @@ on:
     branches:
       - main
 
-# Prevent overlapping deployments on rapid pushes to main
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-
 jobs:
   validate:
-    name: Validate Ansible Code
+    name: Validate Ansible and YAML
     runs-on: ubuntu-latest
 
     steps:
@@ -38,7 +32,8 @@ jobs:
           fi
 
       - name: YAML Lint
-        run: yamllint -d "{extends: default, rules: {line-length: {max: 120}, truthy: {allowed-values: ['true', 'false', 'on']}}}" .
+        run: |
+          yamllint -d "{extends: default, rules: {line-length: {max: 120}, truthy: {allowed-values: ['true', 'false', 'on']}}}" .
 
       - name: Ansible Syntax Check
         run: ansible-playbook -i inventory/hosts --syntax-check playbooks/users.yml
@@ -50,37 +45,13 @@ jobs:
     name: Trigger AWX Deployment
     runs-on: ubuntu-latest
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
     steps:
-      - name: Trigger AWX Job Template
-        env:
-          AWX_URL: ${{ secrets.AWX_URL }}
-          AWX_TOKEN: ${{ secrets.AWX_TOKEN }}
-          AWX_JOB_TEMPLATE_ID: ${{ secrets.AWX_JOB_TEMPLATE_ID }}
-          AWX_CA_CERT: ${{ secrets.AWX_CA_CERT }}
+      - name: Launch AWX Job Template
         run: |
-          if [ -z "$AWX_URL" ] || [ -z "$AWX_TOKEN" ] || [ -z "$AWX_JOB_TEMPLATE_ID" ]; then
-            echo "Error: One or more required AWX secrets are missing."
-            exit 1
-          fi
-
-          CURL_ARGS=(
-            --fail
-            --silent
-            --show-error
-            --connect-timeout 15
-            --max-time 60
-            --request POST
-            --header "Authorization: Bearer ${AWX_TOKEN}"
-            --header "Content-Type: application/json"
-            --data '{}'
-          )
-
-          if [ -n "$AWX_CA_CERT" ]; then
-            printf '%s\n' "$AWX_CA_CERT" > awx-ca.pem
-            CURL_ARGS+=(--cacert awx-ca.pem)
-          fi
-
-          curl "${CURL_ARGS[@]}" "${AWX_URL%/}/api/v2/job_templates/${AWX_JOB_TEMPLATE_ID}/launch/"
+          curl -f -s -S -X POST \
+            -H "Authorization: Bearer ${{ secrets.AWX_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            "${{ secrets.AWX_HOST }}/api/v2/job_templates/${{ secrets.AWX_JOB_TEMPLATE_ID }}/launch/"
 
