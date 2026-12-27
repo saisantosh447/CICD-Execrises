@@ -1,3 +1,4 @@
+---
 name: Ansible CI/CD Pipeline
 
 on:
@@ -32,7 +33,8 @@ jobs:
 
       - name: YAML Lint
         run: |
-          yamllint -d "{extends: default, rules: {line-length: {max: 120}, truthy: {allowed-values: ['true', 'false', 'on']}}}" .
+          yamllint -d "{extends: default, rules: {line-length: {max: 120}, \
+            truthy: {allowed-values: ['true', 'false', 'on']}}}" .
 
       - name: Ansible Syntax Check
         run: ansible-playbook -i inventory/hosts --syntax-check playbooks/users.yml

@@ -1,6 +1,8 @@
-#SPDX-License-Identifier: MIT-0
+# SPDX-License-Identifier: MIT-0
 ---
-- hosts: localhost
+- name: Test user_management role
+  hosts: localhost
   remote_user: root
   roles:
-    - roles/user_management
+    - user_management
+

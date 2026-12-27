@@ -17,7 +17,7 @@
   ansible.builtin.user:
     name: "{{ item.name }}"
     state: present
-    groups: "{{ item.groups}}"
+    groups: "{{ item.groups }}"
     append: true
     shell: "{{ item.shell }}"
     password: "{{ item.passwd }}"
