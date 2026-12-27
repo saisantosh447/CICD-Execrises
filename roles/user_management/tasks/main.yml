@@ -23,4 +23,3 @@
     password: "{{ item.passwd }}"
     update_password: on_create
   loop: "{{ users }}"
-

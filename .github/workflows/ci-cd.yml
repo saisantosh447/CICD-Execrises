@@ -55,4 +55,3 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.AWX_TOKEN }}" \
             -H "Content-Type: application/json" \
             "${{ secrets.AWX_HOST }}/api/v2/job_templates/${{ secrets.AWX_JOB_TEMPLATE_ID }}/launch/"
-
