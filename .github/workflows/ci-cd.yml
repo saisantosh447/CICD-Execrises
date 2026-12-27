@@ -54,7 +54,14 @@ jobs:
     steps:
       - name: Launch AWX Job Template
         run: |
-          curl -f -s -S -X POST \
+          if [ -z "${{ secrets.AWX_HOST }}" ] || \
+             [ -z "${{ secrets.AWX_TOKEN }}" ] || \
+             [ -z "${{ secrets.AWX_JOB_TEMPLATE_ID }}" ]; then
+            echo "Error: One or more AWX secrets are missing."
+            exit 1
+          fi
+
+          curl -k -f -s -S -X POST \
             -H "Authorization: Bearer ${{ secrets.AWX_TOKEN }}" \
             -H "Content-Type: application/json" \
             "${{ secrets.AWX_HOST }}/api/v2/job_templates/${{ secrets.AWX_JOB_TEMPLATE_ID }}/launch/"
