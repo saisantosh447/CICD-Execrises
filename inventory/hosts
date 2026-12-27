@@ -1,5 +1,9 @@
 [webservers]
+<<<<<<< HEAD
 keerthi ansible_host=192.168.1.40 ansible_user=ansible
+=======
+santosh ansible_host=192.168.1.31 ansible_user=ansible
+>>>>>>> 061c864b14067d40598ff47523cd7994b550862e
 
 [webservers:vars]
 ansible_become=true
