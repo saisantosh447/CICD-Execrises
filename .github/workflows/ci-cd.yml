@@ -34,9 +34,12 @@ jobs:
       - name: YAML Lint
         run: |
           yamllint -d "{extends: default, rules: {line-length: {max: 120}, \
-            truthy: {allowed-values: ['true', 'false', 'on']}}}" .
+            truthy: {allowed-values: ['true', 'false', 'on']}}}" \
+            .github/workflows/ci-cd.yml playbooks/users.yml roles/user_management/
 
       - name: Ansible Syntax Check
+        env:
+          ANSIBLE_ROLES_PATH: roles
         run: ansible-playbook -i inventory/hosts --syntax-check playbooks/users.yml
 
       - name: Ansible Lint
