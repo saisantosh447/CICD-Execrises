@@ -53,15 +53,25 @@ jobs:
 
     steps:
       - name: Launch AWX Job Template
+        env:
+          AWX_URL: ${{ secrets.AWX_URL }}
+          AWX_TOKEN: ${{ secrets.AWX_TOKEN }}
+          AWX_JOB_TEMPLATE_ID: ${{ secrets.AWX_JOB_TEMPLATE_ID }}
+          AWX_CA_CERT: ${{ secrets.AWX_CA_CERT }}
         run: |
-          if [ -z "${{ secrets.AWX_HOST }}" ] || \
-             [ -z "${{ secrets.AWX_TOKEN }}" ] || \
-             [ -z "${{ secrets.AWX_JOB_TEMPLATE_ID }}" ]; then
+          if [ -z "$AWX_URL" ] || [ -z "$AWX_TOKEN" ] || [ -z "$AWX_JOB_TEMPLATE_ID" ]; then
             echo "Error: One or more AWX secrets are missing."
             exit 1
           fi
 
-          curl -k -f -s -S -X POST \
-            -H "Authorization: Bearer ${{ secrets.AWX_TOKEN }}" \
+          if [ -n "$AWX_CA_CERT" ]; then
+            echo "$AWX_CA_CERT" > awx-ca.crt
+            CACERT_OPT="--cacert awx-ca.crt"
+          else
+            CACERT_OPT="-k"
+          fi
+
+          curl $CACERT_OPT -f -s -S -X POST \
+            -H "Authorization: Bearer $AWX_TOKEN" \
             -H "Content-Type: application/json" \
-            "${{ secrets.AWX_HOST }}/api/v2/job_templates/${{ secrets.AWX_JOB_TEMPLATE_ID }}/launch/"
+            "${AWX_URL%/}/api/v2/job_templates/${AWX_JOB_TEMPLATE_ID}/launch/"
