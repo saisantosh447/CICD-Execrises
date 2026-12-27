@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/software_management
+- name: installing packages
+  ansible.builtin.package:
+   name: "{{package_name}}"
+   state: "{{package_state}}"

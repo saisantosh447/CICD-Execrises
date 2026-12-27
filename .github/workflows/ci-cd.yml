@@ -1,5 +1,5 @@
 ---
-name: HTTPD Ansible CI-CD
+name: Linux User Management Ansible CI-CD
 
 on:
   push:
@@ -32,10 +32,10 @@ jobs:
         run: yamllint .
 
       - name: Ansible Syntax Check
-        run: ansible-playbook --syntax-check playbooks/install_httpd.yml
+        run: ansible-playbook -i inventory/hosts --syntax-check playbooks/users.yml
 
       - name: Ansible Lint
-        run: ansible-lint playbooks/install_httpd.yml
+        run: ansible-lint playbooks/users.yml roles/user_management/
 
   deploy:
     name: Trigger AWX Deployment

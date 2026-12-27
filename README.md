@@ -1,16 +1,22 @@
 # HTTPD Ansible CI/CD Demo
 
 ## Project Objective
-Automate Apache HTTPD installation and configuration on a RHEL server.
-
+Automate Linux user creation and management on RHEL servers using Ansible Roles.
 ## Technologies
-- Git
-- GitHub
-- GitHub Actions
+- Linux(RHEL9)
 - Ansible
-- AWX
-- RHEL
+- Ansible Roles
+- Git and GitHub
+- Git Actions
+-AWX
 
+Project Requirments
+- Create Linux users.
+- Create primary and secondary groups.
+- Set user password securely.
+- Configure home directories.
+- Configure login shells.
+- 
 ## CI Pipeline
 1. Checkout source code
 2. Install Ansible and lint tools
@@ -22,5 +28,5 @@ Automate Apache HTTPD installation and configuration on a RHEL server.
 GitHub Actions will trigger AWX to deploy HTTPD on the target server.
 
 ## Target
-keerthi Linux VM: 192.168.1.40
+yogesh Linux VM: 192.168.1.40
 
