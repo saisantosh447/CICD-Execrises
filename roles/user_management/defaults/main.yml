@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: MIT-0
 ---
 # defaults file for roles/user_management
-user_management_users: []
+user_management_users:  []
