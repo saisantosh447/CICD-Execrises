@@ -11,7 +11,7 @@
   ansible.builtin.group:
     name: "{{ item.groups }}"
     state: present
-  loop: "{{ users }}"
+  loop: "{{ user_management_users }}"
 
 - name: Create users
   ansible.builtin.user:
@@ -22,4 +22,4 @@
     shell: "{{ item.shell }}"
     password: "{{ item.passwd }}"
     update_password: on_create
-  loop: "{{ users }}"
+  loop: "{{ user_management_users }}"
