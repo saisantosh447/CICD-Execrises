@@ -10,5 +10,5 @@ variable "aws_region" {
 variable "iam_user_path" {
   description = "Path for the IAM user"
   type        = string
-  default     = "/"
+  default     = "/devops/"
 }
